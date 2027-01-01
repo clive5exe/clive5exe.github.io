@@ -1,0 +1,49 @@
+/* App screens in the project articles: dashboards in a plain edge, phones in a straight frame. */
+/* --fig is the width the site centres a picture on. */
+body.single-post .entry-content > figure.shot { --fig: min(980px, 92vw); display: block; margin-block: 2rem 2.5rem; }
+body.single-post .entry-content > figure.shot-small { --fig: min(560px, 92vw); }
+
+body.single-post .entry-content figure.shot img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; }
+
+.shot-screen {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #6666;
+  border-radius: clamp(8px, 1.1vw, 14px);
+  box-shadow: 0 1px 1px #0003, 0 8px 20px #0002;
+  cursor: zoom-in;
+}
+
+.shot-small > img { border-radius: clamp(8px, 1.1vw, 14px); }
+
+.shot-phones > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 290px);
+  justify-content: center;
+  gap: clamp(8px, 2.4vw, 28px);
+}
+
+.shot-phone {
+  display: block;
+  box-sizing: border-box;
+  padding: clamp(2px, .55vw, 7px);
+  border: 2px solid #666;
+  border-radius: clamp(14px, 4vw, 44px);
+  background: #111;
+  box-shadow: 0 1px 1px #0003, 0 8px 20px #0002;
+  cursor: zoom-in;
+}
+
+.shot-phone img { border-radius: clamp(11px, 3.4vw, 36px); }
+
+.shot-screen:focus-visible,
+.shot-phone:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+body.single-post .entry-content figure.shot figcaption {
+  max-width: 730px;
+  margin: .9rem auto 0;
+  text-align: left;
+  font-size: .875rem;
+  opacity: .85;
+}
