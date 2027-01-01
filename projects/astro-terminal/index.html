@@ -20,15 +20,15 @@
 })();
 </script>
     <title>Astro Terminal: Keeping a shell alive while the iPad sleeps – Clive S. — Network &amp; Systems Administrator</title>
-<meta name="description" content="How I built an SSH app for iPad and iPhone that keeps the work running when the app can’t. What broke, what I changed, and what I tested." />
+<meta name="description" content="Why I built an SSH app for iPad and iPhone, who else does this, and how the work keeps running when the app can’t. What broke, what I changed, and what I tested." />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Astro Terminal: Keeping a shell alive while the iPad sleeps" />
-<meta property="og:description" content="How I built an SSH app for iPad and iPhone that keeps the work running when the app can’t. What broke, what I changed, and what I tested." />
+<meta property="og:description" content="Why I built an SSH app for iPad and iPhone, who else does this, and how the work keeps running when the app can’t. What broke, what I changed, and what I tested." />
 <meta property="og:url" content="https://clive5exe.github.io/projects/astro-terminal/" />
 <meta property="og:image" content="https://clive5exe.github.io/projects/astro-terminal/share.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="case-study.css?v=5" />
-<script src="film.js?v=5" defer></script>
+<link rel="stylesheet" href="case-study.css?v=6" />
+<script src="film.js?v=6" defer></script>
 <link rel='dns-prefetch' href='https://clive5exe.github.io' />
 <style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
@@ -491,11 +491,11 @@ body.single main.wp-block-group > .wp-block-spacer{height:0 !important;display:n
 
 <p>In November 2025 I wrote a post here called <a href="/code-on-ipad/">Yes, You Can Code on an iPad</a>. When it got to the part where you need SSH, I told people to use “Termius (or whatever terminal emulator you prefer).” It took me a year to notice that the one I preferred didn’t exist.</p>
 
-<p>So on December 12th I started building <a href="https://astroterminal.app/">Astro Terminal</a>. The first brief ends with “Note the SSD is nearly full (~2 GB free), so factor build output location into the plan.” Three hours later I asked, “can we have something shippable by tomorrow?” It took six days. (“We” is me and some coding agents. I’ll get to them.)</p>
+<p>That post says the tablet is the window and the homelab is the workshop, and I still think that’s right. What it skips is that iPadOS closes windows. You answer a message, the app gets put to sleep, and the shell you had open goes down with the connection. I look after servers, so that’s one problem. The other one comes earlier. The servers aren’t in one place. Some are in a closet, some are only on a tailnet, and some are in a cloud account and come back on a different address every time they start.</p>
 
-<p>It’s an SSH app for iPad and iPhone. Your own servers, Proxmox, your tailnet, AWS, Hetzner, DigitalOcean and your Kubernetes clusters are in one list, by name. You tap one and you’re in its shell, without digging through a dashboard for its IP first. That part is easy to explain. This page is mostly about the other part, which is what happens when you put the iPad down.</p>
+<p>So the idea was an app that starts with the machines. All of them in one list, by name, wherever they run. You tap one and you’re in its shell, without digging through a dashboard for its IP first. You put the iPad down, and the shell stays on the server with your work in it. And when you’re about to change something that could lock you out, the server keeps the old version and puts it back unless you can prove you still get in.</p>
 
-<p>It has had three names. The code name was Deus and the first build was called Astrowerk, so the tmux socket still says <code>deus</code> and the bundle identifier still says <code>astrowerk</code>. If you’ve read about <a href="/projects/deus-xt/">Deus XT</a>, you know I don’t rename those.</p>
+<p>That’s <a href="https://astroterminal.app/">Astro Terminal</a>, an SSH app for iPad and iPhone. It does your own servers, Proxmox, Tailscale, AWS, Hetzner, DigitalOcean and Kubernetes. I started on December 12th and 1.0 was in the App Store six days later. (“I” includes a few coding agents. I’ll get to them.)</p>
 
 <figure class="astro-figure">
   <a class="astro-ipad" href="ipad-cloud-list.webp" aria-label="Open the full-size server list screenshot">
@@ -503,6 +503,20 @@ body.single main.wp-block-group > .wp-block-spacer{height:0 !important;display:n
   </a>
   <figcaption>The list, with demo servers in it. Cloud machines sit under their account, and the tab on the right is a playbook that ran on one of them.</figcaption>
 </figure>
+
+<h2 class="wp-block-heading">Who else does this</h2>
+
+<p>The plan for this part was to say that nobody does. Then I had it checked, on New Year’s Day, against what the other apps say on their own pages, and that’s wrong. Here’s the fair version.</p>
+
+<p><a href="https://termius.com/">Termius</a> is the one I sent you to in November. I had to look up what it does besides SSH. It syncs your servers through an encrypted vault, and with Pro it pulls in machines from AWS, DigitalOcean and Azure. <a href="https://blink.sh/">Blink</a> has had Mosh on the iPad for years, with VS Code next to it. (We didn’t get along, but that isn’t part of the comparison.) <a href="https://secureshellfish.app/">Secure ShellFish</a> keeps your sessions alive with tmux, which I’d been feeling pretty clever about. The closest one is <a href="https://www.rootshell.com/">rootshell</a>. It’s free and open source, it lists machines from AWS, Azure, DigitalOcean and Linode, it has Tailscale built in, it browses Kubernetes clusters, and when you open it again it goes back to your tmux sessions.</p>
+
+<p>The newest wave is about agents. <a href="https://herdr.dev/">Herdr</a> is one Rust binary that marks every agent as working, blocked or idle, and the agents can drive it themselves, opening panes and prompting each other through a socket. <a href="https://www.superlogical.com/rex/">Rex</a> comes from Mitchell Hashimoto, who made Ghostty. A server owns your shells there, and the Mac, the iPhone and the iPad are clients of it. <a href="https://www.warp.dev/">Warp</a> went open source in April and now calls itself an agentic development environment. <a href="https://getmoshi.app/">Moshi</a> and <a href="https://retrotmux.com/">RETRO TMUX</a> already put Approve on the Lock Screen, so that wasn’t my idea either.</p>
+
+<p>Under most of this, mine included, is the same old trick. Keep the process on a machine that stays on, and let the screens come and go. GNU Screen did that in 1987.</p>
+
+<p>The difference is where you start. Herdr and Rex begin once you’ve picked a machine and installed them on it. My questions come before that. Which machine is it, what’s wrong with it, and how do I change it without locking myself out? For the last one I didn’t find an app that does what I wanted. <a href="https://apps.apple.com/us/app/-/id6758614736">ServerGlance</a> takes back a firewall rule by itself when you can’t get in anymore, on the iPhone. A command-line tool called <a href="https://github.com/manassesbinga/ssh-tx">ssh-tx</a> does it for SSH and the firewall. I wanted it for any config file, from the iPad. I also didn’t find Proxmox, a tailnet, AWS, Hetzner and Kubernetes pods in one list, though rootshell gets close. And Moshi and RETRO TMUX need a helper on your server and a push service in the middle. Mine needs neither, which also makes it worse at one thing, and that’s further down.</p>
+
+<p>It’s a shorter list than I expected.</p>
 
 <h2 class="wp-block-heading">The shell stays on the server</h2>
 
@@ -621,7 +635,7 @@ tmux -L deus attach -t deus-1</code></pre>
 
 <p>You edit <code>sshd_config</code>, restart SSH, and your window keeps working. That’s the trap. Your window signed in before the change, so it can’t tell you whether anybody can sign in after it.</p>
 
-<p>The old trick is a second terminal and a job that puts the file back in five minutes. Safe change is the same trick with the server in charge. You edit the file on the iPad. The server makes a copy, arms a timer, runs the new file past the service’s own checker (<code class="nb">sshd -t</code>, <code class="nb">visudo -c</code>, <code class="nb">nginx -t</code>), swaps it in and restarts the service. Then the app has to sign in again from scratch, on a new connection with a real terminal, and only when that worked can you press Keep. If you don’t, the server puts the old file back by itself. The iPad can be asleep by then, or locked out, which is the case it’s for.</p>
+<p>The old trick is a second terminal and a job that puts the file back in five minutes. Juniper has it built into its routers as <code>commit confirmed</code>, and Ubuntu has <code>netplan try</code> for network settings. Safe change is the same trick for any file you name, with the server in charge. You edit the file on the iPad. The server makes a copy, arms a timer, runs the new file past the service’s own checker (<code class="nb">sshd -t</code>, <code class="nb">visudo -c</code>, <code class="nb">nginx -t</code>), swaps it in and restarts the service. Then the app has to sign in again from scratch, on a new connection with a real terminal, and only when that worked can you press Keep. If you don’t, the server puts the old file back by itself. The iPad can be asleep by then, or locked out, which is the case it’s for.</p>
 
 <p>On the server it’s one POSIX shell script and nothing to install. It got tested by breaking VMs in my homelab on purpose, on Debian, Ubuntu, Fedora and Alpine, 475 recorded runs in all. A firewall that drops everything. <code>AllowUsers</code> without me in it. The plug pulled while the undo was running. Most of what I now know about timers comes from the versions that failed:</p>
 
@@ -649,7 +663,7 @@ tmux -L deus attach -t deus-1</code></pre>
 
 <p>Approving something you can’t see is a good way to delete a directory, so the tap doesn’t type anything yet. The app signs in, reads that pane again and compares. It has to be the same program, asking the same question, with the same output above it. If the agent has moved on, nothing is typed and you get told. If it’s all the same, the app claims the question with a compare-and-swap on a tmux option, and only the device that gets the claim sends the key. Tap Approve on the iPad and the iPhone at the same time and the agent still gets one answer.</p>
 
-<p>The code for this opens with a long comment, and one part of it starts with “What this can honestly do.” A question only gets noticed while the app is still running. That’s while it’s open, for about half a minute after you leave, and for as long as iOS lets it watch a tab that’s working. Once it’s suspended it reads nothing. Fixing that takes a push server in the middle, and not having anything in the middle is sort of the point.</p>
+<p>The code for this opens with a long comment, and one part of it starts with “What this can honestly do.” A question only gets noticed while the app is still running. That’s while it’s open, for about half a minute after you leave, and for as long as iOS lets it watch a tab that’s working. Once it’s suspended it reads nothing. Moshi and RETRO TMUX do that part better, because their push service is still awake when the app isn’t. I’d rather have nothing in the middle, so that’s the trade.</p>
 
 <figure class="astro-figure astro-phones">
   <div>
@@ -669,11 +683,9 @@ tmux -L deus attach -t deus-1</code></pre>
 
 <h2 class="wp-block-heading">One side writes, the other draws</h2>
 
-<p>I built it with Claude Code agents, like Deus XT, with a different split. One side writes all the code and doesn’t get to invent screens. The other draws every screen and isn’t allowed to write any Swift. A screen goes on a board, I say yes or no, and only then does it get built. From the first commit to 1.1.3 that came to 1,846 commits in 19 days, on an 8 GB MacBook Air.</p>
+<p>I built it with Claude Code agents, like Deus XT, with a different split. One side writes all the code and doesn’t get to invent screens. The other draws every screen and isn’t allowed to write any Swift. A screen goes on a board, I say yes or no, and only then does it get built. From the first commit to the version in the App Store today that came to 1,846 commits in 19 days, on an 8 GB MacBook Air.</p>
 
-<p>1.0 was in the App Store on December 18th. 1.1 came two days later, 1.1.1 the day after that and 1.1.2 the day after that, which tells you how 1.1 went. 1.1.3 took nine days and went live on December 31st.</p>
-
-<p>App Store Connect turned one build away because of the word “iPad.” It was in the description of a Shortcuts action, and Apple doesn’t allow that word there. In an iPad app. The description now names no device at all.</p>
+<p>Three hours into the first day I asked, “can we have something shippable by tomorrow?” It took six days. 1.1 came two days after that and needed a fix on each of the next two days, which tells you how 1.1 went.</p>
 
 <p>What goes out is my call. That’s the one job I haven’t handed to anybody.</p>
 
