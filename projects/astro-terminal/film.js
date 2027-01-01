@@ -77,9 +77,11 @@
       awake();
     }
   });
+  let finger = false;   // what touched it last: an iPad with a trackpad has both
+  box.addEventListener('pointerdown', event => { finger = event.pointerType !== 'mouse'; }, true);
   film.addEventListener('click', () => {
     // A finger on the picture shows or hides the controls. A mouse has its own way to do that, so a click plays or pauses.
-    if (!matchMedia('(hover: none)').matches || film.paused) toggle();
+    if (!finger || film.paused) toggle();
     else if (box.classList.contains('is-quiet')) awake();
     else box.classList.add('is-quiet');
   });
